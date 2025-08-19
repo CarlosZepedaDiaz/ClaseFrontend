@@ -1,0 +1,1150 @@
+<!-- 
+    APLICACIÓN WEB EDUCATIVA - FRONTEND ESTÁNDARES
+    =============================================
+    
+    Propósito: Demostrar elementos frontend comunes y enseñar mejores prácticas
+    Autor: Curso de Aplicaciones Internet
+    Año: 2025
+    
+    Características principales:
+    - HTML5 semántico y accesible
+    - CSS responsivo con Flexbox/Grid
+    - JavaScript moderno ES6+
+    - Metodología BEM para CSS
+    - Optimización de rendimiento
+-->
+
+<!DOCTYPE html>
+<!-- Declaración HTML5 - Define el tipo de documento -->
+<html lang="es">
+<!-- Elemento raíz con idioma español para accesibilidad -->
+
+<head>
+    <!-- METADATOS Y CONFIGURACIÓN -->
+    
+    <!-- Codificación de caracteres UTF-8 para soporte internacional -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport para diseño responsivo - esencial para móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta descripción para SEO y accesibilidad -->
+    <meta name="description" content="Aplicación web educativa sobre estándares y buenas prácticas de desarrollo frontend">
+    
+    <!-- Título de la página - aparece en la pestaña del navegador -->
+    <title>Frontend Educativo - Estándares y Buenas Prácticas</title>
+    
+    <!-- RECURSOS EXTERNOS -->
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preconexión a Google Fonts para optimizar carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fuentes modernas - Poppins para texto y Montserrat para encabezados -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 
+        ESTRUCTURA PRINCIPAL DEL DOCUMENTO
+        =================================
+        
+        Organización semántica:
+        1. Header: Navegación principal
+        2. Main: Contenido principal
+        3. Footer: Información adicional
+    -->
+    
+    <!-- HEADER - Navegación principal -->
+    <header>
+        <!-- 
+            NAVEGACIÓN RESPONSIVA
+            - Utiliza elementos semánticos (nav, ul, li)
+            - Incluye atributos ARIA para accesibilidad
+            - Menú hamburguesa para dispositivos móviles
+            - Enlaces de anclaje para navegación suave
+        -->
+        <nav class="navbar" role="navigation" aria-label="Navegación principal">
+            <div class="nav-container">
+                <!-- Logo/Marca del sitio -->
+                <div class="nav-brand">
+                    <h1>Frontend Educativo</h1>
+                </div>
+                
+                <!-- Menú de navegación principal -->
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a href="#inicio" role="menuitem">Inicio</a></li>
+                    <li role="none"><a href="#explicacion-componentes" role="menuitem">Anatomía del Sitio</a></li>
+                    <li role="none"><a href="#componentes" role="menuitem">Componentes</a></li>
+                    <li role="none"><a href="#estandares" role="menuitem">Estándares</a></li>
+                    <li role="none"><a href="#buenas-practicas" role="menuitem">Buenas Prácticas</a></li>
+                    <li role="none"><a href="#desafio-grupal" role="menuitem">Desafío Grupal</a></li>
+                    <li role="none"><a href="#contacto" role="menuitem">Contacto</a></li>
+                </ul>
+                
+                <!-- Botón hamburguesa para móviles -->
+                <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                    <span></span> <!-- Línea 1 del icono hamburguesa -->
+                    <span></span> <!-- Línea 2 del icono hamburguesa -->
+                    <span></span> <!-- Línea 3 del icono hamburguesa -->
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Sección de inicio -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Aprende Frontend con Estándares Modernos</h2>
+                    <p>Una aplicación web educativa que demuestra los elementos más comunes del desarrollo frontend y enseña las mejores prácticas de la industria.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Comenzar Aprendizaje</button>
+                        <button class="btn btn-secondary">Ver Ejemplos</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f9ff'/%3E%3Cpath d='M50 100h300v20H50zM50 140h200v20H50zM50 180h250v20H50z' fill='%236366f1'/%3E%3Ccircle cx='320' cy='150' r='50' fill='%23a855f7'/%3E%3C/svg%3E" alt="Ilustración de desarrollo frontend moderno">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de explicación detallada de componentes -->
+        <section id="explicacion-componentes" class="component-explanations">
+            <div class="container">
+                <h2>Anatomía del Sitio Web - Explicación Detallada</h2>
+                <p class="section-description">Descubre cómo está construido este sitio web y qué hace cada componente.</p>
+                
+                <!-- Explicación de la Estructura HTML -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>🏗️ Estructura HTML5 Semántica</h3>
+                        <span class="tech-badge">HTML5</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Qué es?</strong> La estructura base del sitio web utilizando elementos semánticos de HTML5.</p>
+                        <div class="explanation-details">
+                            <h4>Componentes principales:</h4>
+                            <ul class="component-list">
+                                <li><code>&lt;header&gt;</code> - Contiene la navegación principal y el logo</li>
+                                <li><code>&lt;nav&gt;</code> - Menú de navegación con enlaces de anclaje</li>
+                                <li><code>&lt;main&gt;</code> - Contenido principal de la página</li>
+                                <li><code>&lt;section&gt;</code> - Secciones temáticas del contenido</li>
+                                <li><code>&lt;article&gt;</code> - Contenido independiente y reutilizable</li>
+                                <li><code>&lt;footer&gt;</code> - Información de contacto y enlaces adicionales</li>
+                            </ul>
+                            <h4>Características técnicas:</h4>
+                            <ul class="feature-list">
+                                <li>✅ DOCTYPE HTML5 para compatibilidad moderna</li>
+                                <li>✅ Atributo lang="es" para accesibilidad</li>
+                                <li>✅ Meta viewport para diseño responsivo</li>
+                                <li>✅ Meta charset UTF-8 para caracteres especiales</li>
+                                <li>✅ Preconexión a Google Fonts para optimización</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Explicación del Sistema de Navegación -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>🧭 Sistema de Navegación Responsiva</h3>
+                        <span class="tech-badge">CSS + JS</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Qué hace?</strong> Permite navegar entre secciones con un menú que se adapta a diferentes dispositivos.</p>
+                        <div class="explanation-details">
+                            <h4>Funcionalidades:</h4>
+                            <ul class="component-list">
+                                <li><strong>Menú Desktop:</strong> Enlaces horizontales visibles en pantallas grandes</li>
+                                <li><strong>Menú Móvil:</strong> Botón hamburguesa que despliega menú vertical</li>
+                                <li><strong>Navegación Suave:</strong> Scroll animado entre secciones</li>
+                                <li><strong>Estado Activo:</strong> Resalta la sección actual</li>
+                            </ul>
+                            <h4>Tecnologías utilizadas:</h4>
+                            <ul class="feature-list">
+                                <li>🎨 <strong>CSS Flexbox:</strong> Layout flexible del menú</li>
+                                <li>📱 <strong>Media Queries:</strong> Adaptación a diferentes pantallas</li>
+                                <li>⚡ <strong>JavaScript:</strong> Interactividad del menú hamburguesa</li>
+                                <li>♿ <strong>ARIA:</strong> Atributos de accesibilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Explicación del Sistema de Estilos -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>🎨 Sistema de Estilos CSS</h3>
+                        <span class="tech-badge">CSS3</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Qué hace?</strong> Define la apariencia visual, layout y comportamiento responsivo del sitio.</p>
+                        <div class="explanation-details">
+                            <h4>Metodología y organización:</h4>
+                            <ul class="component-list">
+                                <li><strong>Variables CSS:</strong> Colores, tipografías y espaciados centralizados</li>
+                                <li><strong>Metodología BEM:</strong> Nomenclatura clara y mantenible</li>
+                                <li><strong>Mobile-First:</strong> Diseño optimizado para móviles primero</li>
+                                <li><strong>CSS Grid + Flexbox:</strong> Layouts modernos y flexibles</li>
+                            </ul>
+                            <h4>Características avanzadas:</h4>
+                            <ul class="feature-list">
+                                <li>🌈 <strong>Paleta de colores:</strong> Sistema coherente con variables</li>
+                                <li>📐 <strong>Tipografía:</strong> Escala tipográfica con Inter font</li>
+                                <li>🔄 <strong>Animaciones:</strong> Transiciones suaves y micro-interacciones</li>
+                                <li>📱 <strong>Breakpoints:</strong> 4 puntos de quiebre responsivos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Explicación del JavaScript -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>⚡ Funcionalidad JavaScript</h3>
+                        <span class="tech-badge">ES6+</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Qué hace?</strong> Añade interactividad, validaciones y mejora la experiencia del usuario.</p>
+                        <div class="explanation-details">
+                            <h4>Módulos principales:</h4>
+                            <ul class="component-list">
+                                <li><strong>NavigationManager:</strong> Controla el menú y navegación suave</li>
+                                <li><strong>FormManager:</strong> Validación en tiempo real de formularios</li>
+                                <li><strong>ScrollAnimations:</strong> Animaciones al hacer scroll</li>
+                                <li><strong>ComponentInteractions:</strong> Interacciones de botones y elementos</li>
+                                <li><strong>PerformanceManager:</strong> Optimización y métricas de rendimiento</li>
+                            </ul>
+                            <h4>Patrones de diseño implementados:</h4>
+                            <ul class="feature-list">
+                                <li>🏗️ <strong>Patrón Módulo:</strong> Encapsulación de funcionalidades</li>
+                                <li>👀 <strong>Patrón Observer:</strong> Comunicación entre componentes</li>
+                                <li>🔧 <strong>Funciones Utility:</strong> Debounce y throttle para optimización</li>
+                                <li>🎯 <strong>Event Delegation:</strong> Manejo eficiente de eventos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Explicación de Accesibilidad -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>♿ Características de Accesibilidad</h3>
+                        <span class="tech-badge">WCAG 2.1</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Por qué es importante?</strong> Garantiza que el sitio sea usable por personas con diferentes capacidades.</p>
+                        <div class="explanation-details">
+                            <h4>Implementaciones de accesibilidad:</h4>
+                            <ul class="component-list">
+                                <li><strong>Navegación por teclado:</strong> Todos los elementos son accesibles con Tab</li>
+                                <li><strong>Lectores de pantalla:</strong> Etiquetas ARIA y estructura semántica</li>
+                                <li><strong>Contraste de colores:</strong> Cumple estándares WCAG AA</li>
+                                <li><strong>Texto alternativo:</strong> Todas las imágenes tienen alt descriptivo</li>
+                            </ul>
+                            <h4>Atributos ARIA utilizados:</h4>
+                            <ul class="feature-list">
+                                <li>🏷️ <strong>aria-label:</strong> Etiquetas descriptivas para elementos</li>
+                                <li>📝 <strong>aria-describedby:</strong> Descripciones adicionales</li>
+                                <li>🔄 <strong>aria-expanded:</strong> Estado de elementos desplegables</li>
+                                <li>🎭 <strong>role:</strong> Roles semánticos específicos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Explicación de Rendimiento -->
+                <article class="explanation-card">
+                    <div class="explanation-header">
+                        <h3>🚀 Optimizaciones de Rendimiento</h3>
+                        <span class="tech-badge">Performance</span>
+                    </div>
+                    <div class="explanation-content">
+                        <p><strong>¿Qué optimiza?</strong> Mejora la velocidad de carga y la experiencia del usuario.</p>
+                        <div class="explanation-details">
+                            <h4>Técnicas implementadas:</h4>
+                            <ul class="component-list">
+                                <li><strong>Lazy Loading:</strong> Carga diferida de imágenes y contenido</li>
+                                <li><strong>Preconexión DNS:</strong> Conexión anticipada a recursos externos</li>
+                                <li><strong>Compresión de imágenes:</strong> SVG optimizados y formatos modernos</li>
+                                <li><strong>Minificación:</strong> CSS y JS optimizados para producción</li>
+                            </ul>
+                            <h4>Métricas objetivo:</h4>
+                            <ul class="feature-list">
+                                <li>⚡ <strong>LCP:</strong> < 2.5s (Largest Contentful Paint)</li>
+                                <li>🎯 <strong>FID:</strong> < 100ms (First Input Delay)</li>
+                                <li>📏 <strong>CLS:</strong> < 0.1 (Cumulative Layout Shift)</li>
+                                <li>🔍 <strong>Lighthouse:</strong> Score > 90 en todas las categorías</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección de componentes demostrativos -->
+        <section id="componentes" class="components-demo">
+            <div class="container">
+                <h2>Componentes Frontend Comunes</h2>
+                <p class="section-description">Explora los elementos más utilizados en el desarrollo web moderno.</p>
+                
+                <!-- Formularios -->
+                <article class="component-showcase">
+                    <h3>Formularios Interactivos</h3>
+                    <div class="demo-grid">
+                        <form class="demo-form" novalidate>
+                            <fieldset>
+                                <legend>Información Personal</legend>
+                                <div class="form-group">
+                                    <label for="nombre">Nombre completo</label>
+                                    <input type="text" id="nombre" name="nombre" required aria-describedby="nombre-help">
+                                    <small id="nombre-help">Ingresa tu nombre y apellido</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" required aria-describedby="email-help">
+                                    <small id="email-help">Formato: usuario@dominio.com</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="password">Contraseña</label>
+                                    <input type="password" id="password" name="password" required aria-describedby="password-help">
+                                    <small id="password-help">Mínimo 8 caracteres</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pais">País</label>
+                                    <select id="pais" name="pais" required>
+                                        <option value="">Selecciona un país</option>
+                                        <option value="es">España</option>
+                                        <option value="mx">México</option>
+                                        <option value="ar">Argentina</option>
+                                        <option value="co">Colombia</option>
+                                    </select>
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <input type="checkbox" id="terminos" name="terminos" required>
+                                    <label for="terminos">Acepto los términos y condiciones</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Enviar Formulario</button>
+                            </fieldset>
+                        </form>
+                    </div>
+                </article>
+
+                <!-- Tablas -->
+                <article class="component-showcase">
+                    <h3>Tablas de Datos</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <caption>Comparación de Tecnologías Frontend</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tecnología</th>
+                                    <th scope="col">Tipo</th>
+                                    <th scope="col">Popularidad</th>
+                                    <th scope="col">Dificultad</th>
+                                    <th scope="col">Año de Lanzamiento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">React</th>
+                                    <td>Librería</td>
+                                    <td>★★★★★</td>
+                                    <td>Media</td>
+                                    <td>2013</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Vue.js</th>
+                                    <td>Framework</td>
+                                    <td>★★★★☆</td>
+                                    <td>Fácil</td>
+                                    <td>2014</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Angular</th>
+                                    <td>Framework</td>
+                                    <td>★★★☆☆</td>
+                                    <td>Difícil</td>
+                                    <td>2010</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Svelte</th>
+                                    <td>Compilador</td>
+                                    <td>★★★☆☆</td>
+                                    <td>Media</td>
+                                    <td>2016</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Listas -->
+                <article class="component-showcase">
+                    <h3>Listas y Navegación</h3>
+                    <div class="lists-demo">
+                        <div class="list-group">
+                            <h4>Lista Ordenada - Pasos de Desarrollo</h4>
+                            <ol class="ordered-list">
+                                <li>Planificación y análisis de requisitos</li>
+                                <li>Diseño de la interfaz de usuario</li>
+                                <li>Desarrollo del frontend</li>
+                                <li>Integración con backend</li>
+                                <li>Pruebas y optimización</li>
+                                <li>Despliegue y mantenimiento</li>
+                            </ol>
+                        </div>
+                        <div class="list-group">
+                            <h4>Lista No Ordenada - Herramientas</h4>
+                            <ul class="unordered-list">
+                                <li>Editores de código (VS Code, WebStorm)</li>
+                                <li>Sistemas de control de versiones (Git)</li>
+                                <li>Preprocesadores CSS (Sass, Less)</li>
+                                <li>Bundlers (Webpack, Vite)</li>
+                                <li>Frameworks CSS (Bootstrap, Tailwind)</li>
+                                <li>Herramientas de testing (Jest, Cypress)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjetas -->
+                <article class="component-showcase">
+                    <h3>Tarjetas de Contenido</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff6b6b'/%3E%3Cpath d='M30 30h40v40H30z' fill='white'/%3E%3C/svg%3E" alt="Icono HTML5" class="card-icon">
+                            </div>
+                            <div class="card-body">
+                                <h4>HTML5 Semántico</h4>
+                                <p>Aprende a estructurar contenido web usando elementos semánticos que mejoran la accesibilidad y SEO.</p>
+                                <a href="#estandares" class="card-link">Leer más</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234ecdc4'/%3E%3Cpath d='M30 30h40v40H30z' fill='white'/%3E%3C/svg%3E" alt="Icono CSS3" class="card-icon">
+                            </div>
+                            <div class="card-body">
+                                <h4>CSS3 Moderno</h4>
+                                <p>Domina las técnicas de diseño responsivo con Flexbox, Grid y las últimas características de CSS.</p>
+                                <a href="#estandares" class="card-link">Leer más</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f7dc6f'/%3E%3Cpath d='M30 30h40v40H30z' fill='white'/%3E%3C/svg%3E" alt="Icono JavaScript" class="card-icon">
+                            </div>
+                            <div class="card-body">
+                                <h4>JavaScript ES6+</h4>
+                                <p>Implementa interactividad moderna siguiendo las mejores prácticas y estándares actuales.</p>
+                                <a href="#buenas-practicas" class="card-link">Leer más</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección de estándares -->
+        <section id="estandares" class="standards">
+            <div class="container">
+                <h2>Estándares de Desarrollo Frontend</h2>
+                <p class="section-description">Conoce los estándares que rigen el desarrollo web moderno.</p>
+                
+                <div class="standards-grid">
+                    <article class="standard-item">
+                        <h3>HTML5 Semántico</h3>
+                        <p>El HTML semántico utiliza elementos que describen claramente su significado tanto para el navegador como para el desarrollador.</p>
+                        <div class="code-example">
+                            <h4>Ejemplo de estructura semántica:</h4>
+                            <pre><code>&lt;header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;section&gt;...&lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;...&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+                        </div>
+                        <ul class="benefits-list">
+                            <li>Mejora la accesibilidad</li>
+                            <li>Optimiza el SEO</li>
+                            <li>Facilita el mantenimiento</li>
+                            <li>Estructura clara del contenido</li>
+                        </ul>
+                    </article>
+
+                    <article class="standard-item">
+                        <h3>Separación de Responsabilidades</h3>
+                        <p>Mantén separados la estructura (HTML), presentación (CSS) y comportamiento (JavaScript).</p>
+                        <div class="separation-demo">
+                            <div class="separation-item">
+                                <h4>HTML - Estructura</h4>
+                                <p>Define el contenido y su jerarquía semántica.</p>
+                            </div>
+                            <div class="separation-item">
+                                <h4>CSS - Presentación</h4>
+                                <p>Controla la apariencia visual y el diseño.</p>
+                            </div>
+                            <div class="separation-item">
+                                <h4>JavaScript - Comportamiento</h4>
+                                <p>Añade interactividad y funcionalidad dinámica.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="standard-item">
+                        <h3>Diseño Responsivo</h3>
+                        <p>Crea interfaces que se adapten a diferentes tamaños de pantalla usando CSS Flexbox y Grid.</p>
+                        <div class="responsive-demo">
+                            <div class="device-preview">
+                                <div class="device desktop">Desktop</div>
+                                <div class="device tablet">Tablet</div>
+                                <div class="device mobile">Mobile</div>
+                            </div>
+                        </div>
+                        <div class="code-example">
+                            <h4>Media queries ejemplo:</h4>
+                            <pre><code>/* Mobile first */
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}</code></pre>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de buenas prácticas -->
+        <section id="buenas-practicas" class="best-practices">
+            <div class="container">
+                <h2>Buenas Prácticas de Desarrollo</h2>
+                <p class="section-description">Implementa estas prácticas para crear código mantenible y accesible.</p>
+                
+                <div class="practices-grid">
+                    <article class="practice-item">
+                        <h3>Accesibilidad Web</h3>
+                        <p>Asegura que tu sitio web sea usable por todas las personas, incluyendo aquellas con discapacidades.</p>
+                        <div class="accessibility-checklist">
+                            <h4>Checklist de accesibilidad:</h4>
+                            <ul>
+                                <li>✓ Usar atributos alt en imágenes</li>
+                                <li>✓ Mantener contraste de color adecuado</li>
+                                <li>✓ Navegación por teclado</li>
+                                <li>✓ Etiquetas semánticas apropiadas</li>
+                                <li>✓ Texto descriptivo en enlaces</li>
+                                <li>✓ Formularios con labels asociados</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="practice-item">
+                        <h3>Organización de Código</h3>
+                        <p>Mantén tu código organizado y fácil de mantener siguiendo convenciones de nomenclatura.</p>
+                        <div class="naming-conventions">
+                            <h4>Convenciones de nomenclatura:</h4>
+                            <div class="convention-example">
+                                <h5>CSS - BEM Methodology</h5>
+                                <pre><code>/* Bloque */
+.card { }
+
+/* Elemento */
+.card__title { }
+.card__content { }
+
+/* Modificador */
+.card--featured { }
+.card__title--large { }</code></pre>
+                            </div>
+                            <div class="convention-example">
+                                <h5>JavaScript - camelCase</h5>
+                                <pre><code>// Variables y funciones
+const userName = 'Juan';
+function calculateTotal() { }
+
+// Constantes
+const API_BASE_URL = 'https://api.example.com';
+
+// Clases
+class UserManager { }</code></pre>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="practice-item">
+                        <h3>Optimización de Rendimiento</h3>
+                        <p>Implementa técnicas para mejorar la velocidad de carga y experiencia del usuario.</p>
+                        <div class="performance-tips">
+                            <h4>Técnicas de optimización:</h4>
+                            <ul>
+                                <li>Minificación de CSS y JavaScript</li>
+                                <li>Compresión de imágenes</li>
+                                <li>Lazy loading para contenido</li>
+                                <li>Uso de CDN para recursos</li>
+                                <li>Caché del navegador</li>
+                                <li>Eliminación de código no utilizado</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de contacto -->
+        <section id="contacto" class="contact">
+            <div class="container">
+                <h2>Contacto y Recursos</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Recursos Adicionales</h3>
+                        <ul class="resource-links">
+                            <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+                            <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">Web Accessibility Initiative</a></li>
+                            <li><a href="https://css-tricks.com/" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+                            <li><a href="https://javascript.info/" target="_blank" rel="noopener noreferrer">JavaScript.info</a></li>
+                        </ul>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Envíanos tus Comentarios</h3>
+                        <form class="feedback-form">
+                            <div class="form-group">
+                                <label for="feedback-name">Nombre</label>
+                                <input type="text" id="feedback-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedback-email">Email</label>
+                                <input type="email" id="feedback-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedback-message">Mensaje</label>
+                                <textarea id="feedback-message" name="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar Comentario</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del Desafío Grupal -->
+        <section id="desafio-grupal" class="challenge-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>🎯 Desafío Grupal - Rediseño de Sitio Web Universitario</h2>
+                    <p class="section-description">Aplica todo lo aprendido en un proyecto real trabajando en equipo</p>
+                </div>
+
+                <!-- Descripción del Proyecto -->
+                <article class="challenge-overview">
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <h3>📋 Descripción del Proyecto</h3>
+                            <span class="challenge-badge">Proyecto Grupal</span>
+                        </div>
+                        <div class="challenge-content">
+                            <p><strong>Objetivo:</strong> Aplicar los conocimientos de HTML5, CSS3 y JavaScript aprendidos en clase para rediseñar el sitio web de un departamento universitario.</p>
+                            <div class="project-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">👥</span>
+                                    <span><strong>Modalidad:</strong> Grupos de 4 integrantes</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">⏱️</span>
+                                    <span><strong>Duración:</strong> 2-3 semanas</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📦</span>
+                                    <span><strong>Entrega:</strong> Sitio web funcional + presentación</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Objetivos de Aprendizaje -->
+                <article class="learning-objectives">
+                    <h3>🎯 Objetivos de Aprendizaje</h3>
+                    <p>Al completar este desafío, los estudiantes serán capaces de:</p>
+                    <div class="objectives-grid">
+                        <div class="objective-card">
+                            <div class="objective-icon">🏗️</div>
+                            <h4>HTML5 Semántico</h4>
+                            <p>Aplicar elementos semánticos en un proyecto real</p>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-icon">🎨</div>
+                            <h4>CSS Responsivo</h4>
+                            <p>Implementar metodologías modernas de diseño</p>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-icon">⚡</div>
+                            <h4>JavaScript Interactivo</h4>
+                            <p>Desarrollar funcionalidades que mejoren la UX</p>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-icon">👥</div>
+                            <h4>Trabajo en Equipo</h4>
+                            <p>Usar herramientas de colaboración profesional</p>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-icon">♿</div>
+                            <h4>Accesibilidad</h4>
+                            <p>Seguir estándares WCAG 2.1</p>
+                        </div>
+                        <div class="objective-card">
+                            <div class="objective-icon">📚</div>
+                            <h4>Documentación</h4>
+                            <p>Documentar código de manera profesional</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Opciones de Sitios Web -->
+                <article class="website-options">
+                    <h3>🏛️ Opciones de Sitios Web a Rediseñar</h3>
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <div class="option-header">
+                                <h4>🔧 Departamento de Ingeniería</h4>
+                            </div>
+                            <div class="option-content">
+                                <p><strong>Secciones:</strong> Programas, Facultad, Investigación, Estudiantes</p>
+                                <p><strong>Desafíos:</strong> Mostrar proyectos técnicos, laboratorios</p>
+                            </div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-header">
+                                <h4>🔬 Departamento de Ciencias</h4>
+                            </div>
+                            <div class="option-content">
+                                <p><strong>Secciones:</strong> Carreras, Investigación, Eventos, Recursos</p>
+                                <p><strong>Desafíos:</strong> Galería de experimentos, calendario de eventos</p>
+                            </div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-header">
+                                <h4>📚 Departamento de Humanidades</h4>
+                            </div>
+                            <div class="option-content">
+                                <p><strong>Secciones:</strong> Programas, Profesores, Publicaciones, Cultura</p>
+                                <p><strong>Desafíos:</strong> Biblioteca digital, eventos culturales</p>
+                            </div>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-header">
+                                <h4>🏥 Departamento de Medicina</h4>
+                            </div>
+                            <div class="option-content">
+                                <p><strong>Secciones:</strong> Programas, Clínicas, Investigación, Admisiones</p>
+                                <p><strong>Desafíos:</strong> Información médica accesible, formularios</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Requisitos Técnicos -->
+                <article class="technical-requirements">
+                    <h3>📋 Requisitos Técnicos Obligatorios</h3>
+                    <div class="requirements-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="html">🏗️ HTML5</button>
+                            <button class="tab-btn" data-tab="css">🎨 CSS3</button>
+                            <button class="tab-btn" data-tab="js">⚡ JavaScript</button>
+                            <button class="tab-btn" data-tab="accessibility">♿ Accesibilidad</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div class="tab-panel active" id="html-tab">
+                                <h4>Estructura HTML5</h4>
+                                <ul class="requirements-list">
+                                    <li>✅ Uso de elementos semánticos (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>)</li>
+                                    <li>✅ Estructura de encabezados jerárquica (h1-h6)</li>
+                                    <li>✅ Formularios accesibles con labels apropiados</li>
+                                    <li>✅ Atributos ARIA para accesibilidad</li>
+                                    <li>✅ Meta tags para SEO y responsividad</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-panel" id="css-tab">
+                                <h4>Estilos CSS3</h4>
+                                <ul class="requirements-list">
+                                    <li>✅ <strong>Variables CSS</strong> para colores, tipografías y espaciados</li>
+                                    <li>✅ <strong>Metodología BEM</strong> para nomenclatura de clases</li>
+                                    <li>✅ <strong>Diseño responsivo</strong> con mobile-first</li>
+                                    <li>✅ <strong>Flexbox y/o CSS Grid</strong> para layouts</li>
+                                    <li>✅ <strong>Animaciones y transiciones</strong> suaves</li>
+                                    <li>✅ <strong>Tipografía moderna</strong> (Google Fonts)</li>
+                                    <li>✅ <strong>Paleta de colores coherente</strong> (mínimo 3 colores)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-panel" id="js-tab">
+                                <h4>JavaScript ES6+</h4>
+                                <ul class="requirements-list">
+                                    <li>✅ <strong>Navegación interactiva</strong> (menú hamburguesa, scroll suave)</li>
+                                    <li>✅ <strong>Validación de formularios</strong> en tiempo real</li>
+                                    <li>✅ <strong>Efectos visuales</strong> (hover, click, scroll)</li>
+                                    <li>✅ <strong>Gestión de eventos</strong> moderna (addEventListener)</li>
+                                    <li>✅ <strong>Clases ES6</strong> para organización del código</li>
+                                    <li>✅ <strong>Fetch API</strong> para cargar contenido dinámico (opcional)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-panel" id="accessibility-tab">
+                                <h4>Accesibilidad</h4>
+                                <ul class="requirements-list">
+                                    <li>✅ <strong>Contraste de colores</strong> WCAG 2.1 AA (mínimo 4.5:1)</li>
+                                    <li>✅ <strong>Navegación por teclado</strong> funcional</li>
+                                    <li>✅ <strong>Textos alternativos</strong> en imágenes</li>
+                                    <li>✅ <strong>Formularios accesibles</strong> con labels y validación</li>
+                                    <li>✅ <strong>Estructura semántica</strong> clara</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Organización del Equipo -->
+                <article class="team-organization">
+                    <h3>👥 Organización del Equipo</h3>
+                    <p>Roles sugeridos para 4 integrantes:</p>
+                    <div class="roles-grid">
+                        <div class="role-card">
+                            <div class="role-icon">🎨</div>
+                            <h4>Frontend Lead</h4>
+                            <ul>
+                                <li>Responsable del diseño visual y CSS</li>
+                                <li>Implementación de la paleta de colores</li>
+                                <li>Responsividad y animaciones</li>
+                                <li>Coordinación del estilo general</li>
+                            </ul>
+                        </div>
+                        <div class="role-card">
+                            <div class="role-icon">🏗️</div>
+                            <h4>HTML Architect</h4>
+                            <ul>
+                                <li>Estructura semántica del sitio</li>
+                                <li>Organización del contenido</li>
+                                <li>Accesibilidad y SEO</li>
+                                <li>Formularios y elementos interactivos</li>
+                            </ul>
+                        </div>
+                        <div class="role-card">
+                            <div class="role-icon">⚡</div>
+                            <h4>JavaScript Developer</h4>
+                            <ul>
+                                <li>Funcionalidades interactivas</li>
+                                <li>Validación de formularios</li>
+                                <li>Efectos y animaciones JS</li>
+                                <li>Optimización de rendimiento</li>
+                            </ul>
+                        </div>
+                        <div class="role-card">
+                            <div class="role-icon">📋</div>
+                            <h4>Project Manager</h4>
+                            <ul>
+                                <li>Coordinación del equipo</li>
+                                <li>Control de versiones (Git)</li>
+                                <li>Documentación del proyecto</li>
+                                <li>Preparación de la presentación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cronograma y Entregables -->
+                <article class="timeline-deliverables">
+                    <div class="timeline-section">
+                        <h3>📅 Cronograma Sugerido</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h4>Semana 1: Planificación y Diseño</h4>
+                                    <ul>
+                                        <li>Selección del departamento universitario</li>
+                                        <li>Análisis del sitio web actual</li>
+                                        <li>Creación de wireframes y mockups</li>
+                                        <li>Definición de la paleta de colores</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h4>Semana 2: Desarrollo</h4>
+                                    <ul>
+                                        <li>Implementación de la estructura HTML</li>
+                                        <li>Desarrollo de estilos CSS responsivos</li>
+                                        <li>Integración de JavaScript interactivo</li>
+                                        <li>Pruebas de accesibilidad</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">3</div>
+                                <div class="timeline-content">
+                                    <h4>Semana 3: Refinamiento y Entrega</h4>
+                                    <ul>
+                                        <li>Optimización y debugging</li>
+                                        <li>Documentación del código</li>
+                                        <li>Preparación de la presentación</li>
+                                        <li>Entrega final del proyecto</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deliverables-section">
+                        <h3>📦 Entregables</h3>
+                        <div class="deliverables-grid">
+                            <div class="deliverable-card">
+                                <div class="deliverable-icon">💻</div>
+                                <h4>Código Fuente</h4>
+                                <p>Repositorio Git con HTML, CSS y JavaScript bien documentado</p>
+                            </div>
+                            <div class="deliverable-card">
+                                <div class="deliverable-icon">📚</div>
+                                <h4>Documentación</h4>
+                                <p>README.md con instrucciones de instalación y uso</p>
+                            </div>
+                            <div class="deliverable-card">
+                                <div class="deliverable-icon">🎤</div>
+                                <h4>Presentación</h4>
+                                <p>Demo en vivo del sitio web (10-15 minutos)</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+
+
+                <!-- Plantillas y Ejemplos Detallados -->
+                <article class="templates-detailed">
+                    <h3>📝 Plantillas y Ejemplos de Código</h3>
+                    <p>Para facilitar el desarrollo, hemos preparado plantillas base y ejemplos de código que pueden utilizar como punto de partida:</p>
+                    
+                    <div class="resources-grid">
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>🏗️ Estructura HTML Base</h4>
+                                <span class="resource-badge">HTML5</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>Plantilla completa con estructura semántica, navegación responsive, secciones principales y formularios de contacto.</p>
+                                <ul class="requirements-list">
+                                    <li>Header con navegación responsive y menú hamburguesa</li>
+                                    <li>Sección hero con call-to-action y imagen destacada</li>
+                                    <li>Grids flexibles para programas académicos y facultad</li>
+                                    <li>Formulario de contacto con validación HTML5</li>
+                                    <li>Footer con enlaces útiles y redes sociales</li>
+                                    <li>Elementos semánticos: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>🎨 Sistema de Variables CSS</h4>
+                                <span class="resource-badge">CSS3</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>Sistema completo de variables CSS para mantener consistencia visual en todo el proyecto.</p>
+                                <ul class="requirements-list">
+                                    <li>Paleta de colores universitaria: <code>--primary-color</code>, <code>--secondary-color</code></li>
+                                    <li>Sistema de espaciado: <code>--spacing-1</code> hasta <code>--spacing-20</code></li>
+                                    <li>Tipografías web optimizadas: Poppins y Montserrat</li>
+                                    <li>Sombras modernas: <code>--shadow-sm</code>, <code>--shadow-md</code>, <code>--shadow-lg</code></li>
+                                    <li>Transiciones suaves: <code>--transition-fast</code>, <code>--transition-normal</code></li>
+                                    <li>Border radius: <code>--border-radius-sm</code> hasta <code>--border-radius-xl</code></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>⚡ JavaScript Modular</h4>
+                                <span class="resource-badge">ES6+</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>Clases y funciones JavaScript organizadas para máxima reutilización y mantenibilidad.</p>
+                                <ul class="requirements-list">
+                                    <li>Clase principal <code>WebsiteManager</code> para coordinar funcionalidades</li>
+                                    <li>Navegación móvil responsive con animaciones suaves</li>
+                                    <li>Scroll suave entre secciones con <code>scrollIntoView()</code></li>
+                                    <li>Validación de formularios en tiempo real con RegEx</li>
+                                    <li>Animaciones CSS activadas por JavaScript</li>
+                                    <li>Manejo de eventos con <code>addEventListener()</code></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>📱 Sistema Responsive</h4>
+                                <span class="resource-badge">Mobile-First</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>CSS responsive con enfoque mobile-first y breakpoints optimizados para todos los dispositivos.</p>
+                                <ul class="requirements-list">
+                                    <li>Breakpoints estándar: 480px (móvil), 768px (tablet), 1024px (desktop), 1200px (large)</li>
+                                    <li>Grids flexibles con CSS Grid y Flexbox</li>
+                                    <li>Imágenes responsive con <code>max-width: 100%</code></li>
+                                    <li>Menú hamburguesa para dispositivos móviles</li>
+                                    <li>Tipografía escalable con <code>clamp()</code></li>
+                                    <li>Media queries organizadas por componente</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>♿ Accesibilidad WCAG</h4>
+                                <span class="resource-badge">A11Y</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>Implementación de estándares de accesibilidad para usuarios con discapacidades.</p>
+                                <ul class="requirements-list">
+                                    <li>Atributos ARIA: <code>aria-label</code>, <code>aria-expanded</code>, <code>role</code></li>
+                                    <li>Contraste de colores WCAG AA (4.5:1 mínimo)</li>
+                                    <li>Navegación por teclado con <code>tabindex</code></li>
+                                    <li>Textos alternativos descriptivos en imágenes</li>
+                                    <li>Focus visible en elementos interactivos</li>
+                                    <li>Estructura semántica para lectores de pantalla</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-header">
+                                <h4>🔧 Herramientas de Desarrollo</h4>
+                                <span class="resource-badge">DevTools</span>
+                            </div>
+                            <div class="resource-content">
+                                <p>Configuración y herramientas recomendadas para un flujo de trabajo eficiente.</p>
+                                <ul class="requirements-list">
+                                    <li>Git para control de versiones con commits descriptivos</li>
+                                    <li>Live Server para desarrollo local</li>
+                                    <li>Validadores HTML5 y CSS3 online</li>
+                                    <li>Lighthouse para auditorías de rendimiento</li>
+                                    <li>DevTools para debugging y optimización</li>
+                                    <li>Prettier para formateo automático de código</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="implementation-tips">
+                        <h4>💡 Consejos de Implementación</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <h5>🎯 Personalización</h5>
+                                <p>Utilicen las plantillas como base y personalícenlas según el departamento elegido. Cambien colores, tipografías y contenido para reflejar la identidad del departamento.</p>
+                            </div>
+                            <div class="tip-card">
+                                <h5>🔄 Consistencia</h5>
+                                <p>Mantengan consistencia visual en todo el sitio usando las variables CSS. Esto facilita el mantenimiento y mejora la experiencia del usuario.</p>
+                            </div>
+                            <div class="tip-card">
+                                <h5>📝 Documentación</h5>
+                                <p>Documenten su código con comentarios claros. Esto ayuda al equipo y facilita futuras modificaciones del proyecto.</p>
+                            </div>
+                            <div class="tip-card">
+                                <h5>🧪 Pruebas</h5>
+                                <p>Prueben el sitio en diferentes dispositivos y navegadores. Usen las herramientas de desarrollador para simular distintos tamaños de pantalla.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Call to Action -->
+                <div class="challenge-cta">
+                    <h3>🚀 ¿Listo para el Desafío?</h3>
+                    <p>Forma tu equipo y comienza a crear un sitio web universitario increíble</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="downloadResources()">Descargar Recursos</button>
+                        <button class="btn btn-secondary" onclick="viewExamples()">Ver Ejemplos</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Frontend Educativo</h3>
+                    <p>Aprende desarrollo web moderno con estándares de la industria.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#componentes">Componentes</a></li>
+                        <li><a href="#estandares">Estándares</a></li>
+                        <li><a href="#buenas-practicas">Buenas Prácticas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tecnologías</h4>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript ES6+</li>
+                        <li>Diseño Responsivo</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">Twitter</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Frontend Educativo. Todos los derechos reservados.</p>
+                <p>Desarrollado con ❤️ para el curso de aplicaciones internet.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Scroll to Top -->
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
